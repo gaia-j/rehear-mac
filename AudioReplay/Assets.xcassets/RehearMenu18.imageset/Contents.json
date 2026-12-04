@@ -1,0 +1,21 @@
+{
+  "images": [
+    {
+      "filename": "rehear-menu-18pt-template.png",
+      "idiom": "mac",
+      "scale": "1x"
+    },
+    {
+      "filename": "rehear-menu-18pt-template@2x.png",
+      "idiom": "mac",
+      "scale": "2x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "template-rendering-intent": "template"
+  }
+}
