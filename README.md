@@ -94,7 +94,7 @@ O app fica em `build/DerivedData/Build/Products/Release/Rehear.app`.
    cp -R build/DerivedData/Build/Products/Release/Rehear.app /Applications/
    ```
 
-3. Abra o app em `/Applications`. O monograma R aparece na barra de menus.
+3. Abra o app em `/Applications`. O símbolo do rehear. (uma onda dentro de uma seta de retorno) aparece na barra de menus.
 4. Para iniciar junto com o macOS, ative **Ajustes › Geral › Abrir ao iniciar sessão**. Isso usa `SMAppService.mainApp`. Se o macOS pedir aprovação, use o botão "Aprovar em Itens de Início…".
 
 O registro de login aponta para o app no local em que ele está. Instale-o em
@@ -139,7 +139,7 @@ Observações:
 
 ## Uso
 
-Clique no R da barra de menus para ver:
+Clique no ícone da barra de menus para ver:
 
 - se a captura está ligada e quanto áudio já está disponível no buffer (também aparece ao lado do ícone, como `4:32`);
 - o estado e o nível de cada fonte (Sistema e Microfone);

@@ -93,7 +93,7 @@ The app is written to `build/DerivedData/Build/Products/Release/Rehear.app`.
    cp -R build/DerivedData/Build/Products/Release/Rehear.app /Applications/
    ```
 
-3. Open it from `/Applications`. The R monogram appears in the menu bar.
+3. Open it from `/Applications`. The rehear. symbol (a sound wave inside a return arrow) appears in the menu bar.
 4. To start it at login, turn on **Settings › General › Open at login**. This uses `SMAppService.mainApp`. If macOS asks for approval, use the "Approve in Login Items…" button.
 
 The login item points at the app where it currently lives. Install it in `/Applications`
@@ -139,7 +139,7 @@ Notes:
 
 ## Usage
 
-Click the R in the menu bar to see:
+Click the menu bar icon to see:
 
 - whether capture is on and how much audio is in the buffer (also shown next to the icon, e.g. `4:32`);
 - the state and level of each source (System and Microphone);

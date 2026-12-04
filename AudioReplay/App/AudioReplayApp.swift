@@ -29,7 +29,8 @@ private struct MenuBarLabel: View {
             if let symbol = model.menuBarSymbol {
                 Image(systemName: symbol)
             } else {
-                // Monochrome template from the brand kit; macOS tints it for the menu bar.
+                // "Sound Recall" symbol (wave inside a return loop) as a monochrome template;
+                // macOS tints it for the menu bar.
                 Image("RehearMenu16")
                     .renderingMode(.template)
             }
