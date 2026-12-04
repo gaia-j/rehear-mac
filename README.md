@@ -156,6 +156,10 @@ Atalhos globais padrão (configuráveis em **Ajustes › Atalhos**):
 | Salvar todo o buffer | ⌃⌥⌘0 |
 | Pausar / retomar | (sem atalho) |
 
+**Ao salvar, o áudio salvo sai do buffer.** Só ficam os últimos 3 segundos do trecho
+salvo. Assim, o próximo salvamento não repete o que já foi guardado, mas também não começa
+num corte seco: ele emenda com 3 s de sobreposição.
+
 As gravações vão para `~/Music/rehear` (configurável), com nomes como
 `rehear 2026-12-04 11-23-45 - Mix.m4a`, `... - Sistema.m4a` e `... - Microfone.m4a`.
 
@@ -231,7 +235,7 @@ O app foi pensado para ficar aberto o dia todo:
 ## Testes
 
 `AudioReplayTests` compila o núcleo (`AudioReplayCore/`) direto no bundle de testes. Não
-precisa do app hospedeiro, então não aparece nenhum pedido de permissão. São 31 testes:
+precisa do app hospedeiro, então não aparece nenhum pedido de permissão. São 36 testes:
 
 - **RingBufferTests**:
   - ida e volta estéreo, mono e intercalado;
@@ -261,6 +265,12 @@ precisa do app hospedeiro, então não aparece nenhum pedido de permissão. São
   - continuidade entre segmentos;
   - exportação concorrente com a captura;
   - nomes únicos sem sobras temporárias.
+- **DiscardAfterSaveTests**:
+  - depois de salvar, só os últimos 3 s ficam no buffer;
+  - o salvamento seguinte começa 3 s antes do fim do anterior;
+  - o áudio da sobreposição fica alinhado no novo arquivo;
+  - salvar duas vezes seguidas só traz a sobreposição;
+  - exportar antes do limite de descarte falha.
 
 ## Estrutura do projeto
 

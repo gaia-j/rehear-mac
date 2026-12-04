@@ -38,6 +38,8 @@ final class SourcePipeline: @unchecked Sendable {
     private var nextRunID: UInt64 = 1
     private var timer: DispatchSourceTimer?
     private var segments: [Segment] = []
+    /// Audio before this host time was already saved and is no longer exportable.
+    private var floorHost: UInt64 = 0
     private var peakSinceLastStatus: Float = 0
     private var lastError: String?
 
@@ -152,6 +154,21 @@ final class SourcePipeline: @unchecked Sendable {
         }
     }
 
+    /// Discards audio before `host` (used after a save). Whole segments that end
+    /// before it are dropped; the rest is hidden from exports through `discardFloor`.
+    func discard(before host: UInt64) {
+        queue.sync {
+            floorHost = max(floorHost, host)
+            evictExpired()
+            publishStatus()
+        }
+    }
+
+    /// Earliest host time that may still be exported (0 when nothing was discarded).
+    var discardFloor: UInt64 {
+        queue.sync { floorHost }
+    }
+
     // MARK: - Processing
 
     private func startTimer() {
@@ -252,7 +269,7 @@ final class SourcePipeline: @unchecked Sendable {
 
     private func evictExpired() {
         guard let newest = segments.last?.endHost(clock: clock) else { return }
-        let limit = clock.adding(seconds: -bufferSeconds, to: newest)
+        let limit = max(clock.adding(seconds: -bufferSeconds, to: newest), floorHost)
         // Keep every segment that still overlaps the buffer window plus one older
         // segment, used as decoder pre-roll for the first kept one.
         var firstNeeded = segments.firstIndex { $0.endHost(clock: clock) > limit } ?? segments.count
@@ -287,7 +304,7 @@ final class SourcePipeline: @unchecked Sendable {
         guard let latest else { return nil }
         guard let first = segments.first?.startHost(clock: clock) ?? run?.anchor else { return nil }
         let limit = clock.adding(seconds: -bufferSeconds, to: latest)
-        return max(first, limit)
+        return min(max(first, limit, floorHost), latest)
     }
 
 }

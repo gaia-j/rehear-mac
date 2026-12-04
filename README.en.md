@@ -156,6 +156,10 @@ Default global shortcuts (configurable in **Settings › Shortcuts**):
 | Save the whole buffer | ⌃⌥⌘0 |
 | Pause / resume | (unassigned) |
 
+**Saving removes the saved audio from the buffer.** Only the last 3 seconds of the saved
+clip are kept. That way the next save doesn't repeat what you already kept, but it also
+doesn't start on a hard cut: it picks up with a 3 s overlap.
+
 Recordings are saved to `~/Music/rehear` (configurable), with names such as
 `rehear 2026-12-04 11-23-45 - Mix.m4a`, `... - Sistema.m4a` and `... - Microfone.m4a`.
 
@@ -233,7 +237,7 @@ The app is designed to stay open all day:
 ## Tests
 
 `AudioReplayTests` compiles the core (`AudioReplayCore/`) straight into the test bundle. It
-needs no host app, so no permission prompt appears. There are 31 tests:
+needs no host app, so no permission prompt appears. There are 36 tests:
 
 - **RingBufferTests**:
   - stereo, mono and interleaved round trips;
@@ -263,6 +267,12 @@ needs no host app, so no permission prompt appears. There are 31 tests:
   - continuity across segments;
   - exporting while capturing;
   - unique file names with no leftover temporary files.
+- **DiscardAfterSaveTests**:
+  - after a save, only the last 3 s stay in the buffer;
+  - the next save starts 3 s before the previous one ended;
+  - audio in the overlap is aligned in the new file;
+  - saving twice in a row only returns the overlap;
+  - exporting before the discard point fails.
 
 ## Project layout
 

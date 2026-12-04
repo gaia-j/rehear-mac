@@ -148,12 +148,21 @@ final class CaptureController: @unchecked Sendable {
     }
 
     /// Exports without interrupting capture. `completion` runs on the main queue.
+    /// After a successful save, audio older than `postSaveOverlapSeconds` before the
+    /// end of the saved clip is discarded, so the next save does not repeat it.
     func export(_ request: ExportRequest, completion: @escaping @MainActor @Sendable (Result<ExportResult, Error>) -> Void) {
         exportQueue.async {
+            var request = request
+            request.notBefore = max(self.systemPipeline.discardFloor, self.microphonePipeline.discardFloor)
             let result = Result {
                 try Exporter.export(system: self.systemPipeline.snapshot(),
                                     microphone: self.microphonePipeline.snapshot(),
                                     request: request, clock: self.clock)
+            }
+            if case .success(let export) = result {
+                let cutoff = self.clock.adding(seconds: -AudioConstants.postSaveOverlapSeconds, to: export.windowEnd)
+                self.systemPipeline.discard(before: cutoff)
+                self.microphonePipeline.discard(before: cutoff)
             }
             DispatchQueue.main.async { completion(result) }
         }

@@ -51,11 +51,15 @@ struct ExportRequest: Sendable {
     var bufferSeconds: Double
     var destination: URL
     var baseName: String
+    /// Audio before this host time is never exported (already saved and discarded).
+    var notBefore: UInt64? = nil
 }
 
 struct ExportResult: Sendable {
     var files: [URL]
     var duration: Double
+    /// Host time of the end of the exported window.
+    var windowEnd: UInt64
 }
 
 enum ExportError: LocalizedError {
@@ -90,7 +94,8 @@ enum Exporter {
         }
         let requestedStart = clock.adding(seconds: -seconds, to: latest)
         let earliest = sources.compactMap { $0.first?.startHost(clock: clock) }.min()!
-        let windowStart = max(requestedStart, earliest)
+        let windowStart = max(requestedStart, earliest, request.notBefore ?? 0)
+        guard windowStart < latest else { throw ExportError.nothingToExport }
         let totalFrames = Int64((clock.interval(latest, windowStart) * AudioConstants.sampleRate).rounded())
         guard totalFrames > 0 else { throw ExportError.nothingToExport }
 
@@ -142,7 +147,8 @@ enum Exporter {
 
             let files = try outputs.map { try $0.finish() }
             outputs.removeAll()
-            return ExportResult(files: files, duration: Double(totalFrames) / AudioConstants.sampleRate)
+            return ExportResult(files: files, duration: Double(totalFrames) / AudioConstants.sampleRate,
+                                windowEnd: latest)
         } catch {
             outputs.forEach { $0.cancel() }
             throw error

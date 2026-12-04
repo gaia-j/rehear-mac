@@ -16,6 +16,9 @@ enum AudioConstants {
     static let maximumBufferSeconds: Double = 60 * 60
     /// In `.automatic` storage mode buffers up to this length stay in RAM.
     static let automaticRAMLimitSeconds: Double = 10 * 60
+    /// After a save, audio older than this many seconds before the end of the saved
+    /// clip is discarded. The short tail keeps a following save from starting on a hard cut.
+    static let postSaveOverlapSeconds: Double = 3
 
     /// How often the processing queues drain the real-time rings. Larger values mean
     /// fewer wake-ups (less energy); the rings are sized to hold several intervals.
