@@ -1,6 +1,6 @@
 //
 //  ARRingBuffer.c
-//  AudioReplay
+//  Rehear
 //
 
 #include "ARRingBuffer.h"

@@ -21,7 +21,7 @@ enum CoreAudioError: LocalizedError {
 
 /// Small typed wrappers around the Core Audio property API.
 enum AudioDevices {
-    static let aggregateUIDPrefix = "com.audioreplay.aggregate."
+    static let aggregateUIDPrefix = "io.github.gaia-j.rehear.aggregate."
 
     static func address(_ selector: AudioObjectPropertySelector,
                         scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal,

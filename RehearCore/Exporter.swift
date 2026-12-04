@@ -184,7 +184,7 @@ private final class Output {
         try fm.createDirectory(at: request.destination, withIntermediateDirectories: true)
         let ext = request.format.fileExtension
         finalURL = Self.uniqueURL(in: request.destination, name: "\(request.baseName) - \(kind.suffix)", ext: ext)
-        temporaryURL = request.destination.appendingPathComponent(".audioreplay-\(UUID().uuidString).\(ext)")
+        temporaryURL = request.destination.appendingPathComponent(".rehear-\(UUID().uuidString).\(ext)")
 
         var settings: [String: Any] = [
             AVSampleRateKey: AudioConstants.sampleRate,

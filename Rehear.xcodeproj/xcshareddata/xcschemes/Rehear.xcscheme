@@ -16,8 +16,8 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A1000000000000000000E001"
                BuildableName = "Rehear.app"
-               BlueprintName = "AudioReplay"
-               ReferencedContainer = "container:AudioReplay.xcodeproj">
+               BlueprintName = "Rehear"
+               ReferencedContainer = "container:Rehear.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -34,9 +34,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A1000000000000000000E002"
-               BuildableName = "AudioReplayTests.xctest"
-               BlueprintName = "AudioReplayTests"
-               ReferencedContainer = "container:AudioReplay.xcodeproj">
+               BuildableName = "RehearTests.xctest"
+               BlueprintName = "RehearTests"
+               ReferencedContainer = "container:Rehear.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -57,8 +57,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A1000000000000000000E001"
             BuildableName = "Rehear.app"
-            BlueprintName = "AudioReplay"
-            ReferencedContainer = "container:AudioReplay.xcodeproj">
+            BlueprintName = "Rehear"
+            ReferencedContainer = "container:Rehear.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -74,8 +74,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A1000000000000000000E001"
             BuildableName = "Rehear.app"
-            BlueprintName = "AudioReplay"
-            ReferencedContainer = "container:AudioReplay.xcodeproj">
+            BlueprintName = "Rehear"
+            ReferencedContainer = "container:Rehear.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

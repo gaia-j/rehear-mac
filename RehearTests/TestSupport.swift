@@ -80,7 +80,7 @@ enum TestAudio {
 
     static func temporaryDirectory() -> URL {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("AudioReplayTests-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("RehearTests-\(UUID().uuidString)", isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

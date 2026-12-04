@@ -38,9 +38,9 @@ final class CaptureController: @unchecked Sendable {
     let systemPipeline: SourcePipeline
     let microphonePipeline: SourcePipeline
 
-    private let control = DispatchQueue(label: "AudioReplay.control", qos: .userInitiated)
-    private let exportQueue = DispatchQueue(label: "AudioReplay.export", qos: .utility)
-    private let writerQueue = DispatchQueue(label: "AudioReplay.writer", qos: .utility)
+    private let control = DispatchQueue(label: "Rehear.control", qos: .userInitiated)
+    private let exportQueue = DispatchQueue(label: "Rehear.export", qos: .utility)
+    private let writerQueue = DispatchQueue(label: "Rehear.writer", qos: .utility)
 
     private let system = SystemAudioCapture()
     private let microphone = MicrophoneCapture()

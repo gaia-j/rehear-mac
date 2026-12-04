@@ -1,6 +1,6 @@
 //
 //  ARRingBuffer.h
-//  AudioReplay
+//  Rehear
 //
 //  Lock-free single-producer / single-consumer ring buffer used to move audio
 //  out of real-time threads. The producer (Core Audio IOProc or AVAudioEngine tap)

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AudioReplayApp: App {
+struct RehearApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {

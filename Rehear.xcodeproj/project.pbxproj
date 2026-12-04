@@ -8,13 +8,13 @@
 
 /* Begin PBXFileReference section */
 		A1000000000000000000A001 /* Rehear.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rehear.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1000000000000000000A002 /* AudioReplayTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AudioReplayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000000000000000000A002 /* RehearTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RehearTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A1000000000000000000B001 /* AudioReplay */ = {isa = PBXFileSystemSynchronizedRootGroup; path = AudioReplay; sourceTree = "<group>"; };
-		A1000000000000000000B002 /* AudioReplayCore */ = {isa = PBXFileSystemSynchronizedRootGroup; path = AudioReplayCore; sourceTree = "<group>"; };
-		A1000000000000000000B003 /* AudioReplayTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = AudioReplayTests; sourceTree = "<group>"; };
+		A1000000000000000000B001 /* Rehear */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Rehear; sourceTree = "<group>"; };
+		A1000000000000000000B002 /* RehearCore */ = {isa = PBXFileSystemSynchronizedRootGroup; path = RehearCore; sourceTree = "<group>"; };
+		A1000000000000000000B003 /* RehearTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = RehearTests; sourceTree = "<group>"; };
 		A1000000000000000000B004 /* Config */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
@@ -39,9 +39,9 @@
 		A1000000000000000000D001 = {
 			isa = PBXGroup;
 			children = (
-				A1000000000000000000B001 /* AudioReplay */,
-				A1000000000000000000B002 /* AudioReplayCore */,
-				A1000000000000000000B003 /* AudioReplayTests */,
+				A1000000000000000000B001 /* Rehear */,
+				A1000000000000000000B002 /* RehearCore */,
+				A1000000000000000000B003 /* RehearTests */,
 				A1000000000000000000B004 /* Config */,
 				A1000000000000000000D002 /* Products */,
 			);
@@ -51,7 +51,7 @@
 			isa = PBXGroup;
 			children = (
 				A1000000000000000000A001 /* Rehear.app */,
-				A1000000000000000000A002 /* AudioReplayTests.xctest */,
+				A1000000000000000000A002 /* RehearTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -59,9 +59,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1000000000000000000E001 /* AudioReplay */ = {
+		A1000000000000000000E001 /* Rehear */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1000000000000000000F101 /* Build configuration list for PBXNativeTarget "AudioReplay" */;
+			buildConfigurationList = A1000000000000000000F101 /* Build configuration list for PBXNativeTarget "Rehear" */;
 			buildPhases = (
 				A1000000000000000000C101 /* Sources */,
 				A1000000000000000000C001 /* Frameworks */,
@@ -72,17 +72,17 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A1000000000000000000B001 /* AudioReplay */,
-				A1000000000000000000B002 /* AudioReplayCore */,
+				A1000000000000000000B001 /* Rehear */,
+				A1000000000000000000B002 /* RehearCore */,
 			);
-			name = AudioReplay;
-			productName = AudioReplay;
+			name = Rehear;
+			productName = Rehear;
 			productReference = A1000000000000000000A001 /* Rehear.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A1000000000000000000E002 /* AudioReplayTests */ = {
+		A1000000000000000000E002 /* RehearTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1000000000000000000F201 /* Build configuration list for PBXNativeTarget "AudioReplayTests" */;
+			buildConfigurationList = A1000000000000000000F201 /* Build configuration list for PBXNativeTarget "RehearTests" */;
 			buildPhases = (
 				A1000000000000000000C102 /* Sources */,
 				A1000000000000000000C002 /* Frameworks */,
@@ -93,12 +93,12 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A1000000000000000000B002 /* AudioReplayCore */,
-				A1000000000000000000B003 /* AudioReplayTests */,
+				A1000000000000000000B002 /* RehearCore */,
+				A1000000000000000000B003 /* RehearTests */,
 			);
-			name = AudioReplayTests;
-			productName = AudioReplayTests;
-			productReference = A1000000000000000000A002 /* AudioReplayTests.xctest */;
+			name = RehearTests;
+			productName = RehearTests;
+			productReference = A1000000000000000000A002 /* RehearTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -119,7 +119,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A1000000000000000000F001 /* Build configuration list for PBXProject "AudioReplay" */;
+			buildConfigurationList = A1000000000000000000F001 /* Build configuration list for PBXProject "Rehear" */;
 			developmentRegion = "pt-BR";
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -134,8 +134,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1000000000000000000E001 /* AudioReplay */,
-				A1000000000000000000E002 /* AudioReplayTests */,
+				A1000000000000000000E001 /* Rehear */,
+				A1000000000000000000E002 /* RehearTests */,
 			);
 		};
 /* End PBXProject section */
@@ -241,7 +241,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Config/AudioReplay.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/Rehear.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -256,10 +256,10 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audioreplay.AudioReplay;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.gaia-j.Rehear;
 				PRODUCT_NAME = Rehear;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Config/AudioReplay-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Config/Rehear-Bridging-Header.h";
 			};
 			name = Debug;
 		};
@@ -267,7 +267,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Config/AudioReplay.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/Rehear.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -282,10 +282,10 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audioreplay.AudioReplay;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.gaia-j.Rehear;
 				PRODUCT_NAME = Rehear;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Config/AudioReplay-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Config/Rehear-Bridging-Header.h";
 			};
 			name = Release;
 		};
@@ -297,9 +297,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audioreplay.AudioReplayTests;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.gaia-j.RehearTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OBJC_BRIDGING_HEADER = "Config/AudioReplay-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Config/Rehear-Bridging-Header.h";
 			};
 			name = Debug;
 		};
@@ -311,16 +311,16 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.audioreplay.AudioReplayTests;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.gaia-j.RehearTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_OBJC_BRIDGING_HEADER = "Config/AudioReplay-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Config/Rehear-Bridging-Header.h";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1000000000000000000F001 /* Build configuration list for PBXProject "AudioReplay" */ = {
+		A1000000000000000000F001 /* Build configuration list for PBXProject "Rehear" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1000000000000000000F002 /* Debug */,
@@ -329,7 +329,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1000000000000000000F101 /* Build configuration list for PBXNativeTarget "AudioReplay" */ = {
+		A1000000000000000000F101 /* Build configuration list for PBXNativeTarget "Rehear" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1000000000000000000F102 /* Debug */,
@@ -338,7 +338,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1000000000000000000F201 /* Build configuration list for PBXNativeTarget "AudioReplayTests" */ = {
+		A1000000000000000000F201 /* Build configuration list for PBXNativeTarget "RehearTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1000000000000000000F202 /* Debug */,

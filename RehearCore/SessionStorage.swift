@@ -12,7 +12,7 @@ struct SessionStorage: Sendable {
     static func make(fileManager: FileManager = .default) -> SessionStorage {
         let caches = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first
             ?? fileManager.temporaryDirectory
-        let bundle = Bundle.main.bundleIdentifier ?? "AudioReplay"
+        let bundle = Bundle.main.bundleIdentifier ?? "Rehear"
         let root = caches.appendingPathComponent(bundle, isDirectory: true)
             .appendingPathComponent("Sessions", isDirectory: true)
         return make(root: root, fileManager: fileManager)

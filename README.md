@@ -62,9 +62,9 @@ simplesmente expira.
 
 ### Pelo Xcode
 
-1. Abra `AudioReplay.xcodeproj`.
+1. Abra `Rehear.xcodeproj`.
 2. Em *Signing & Capabilities*, escolha o seu **Team** (veja [Assinatura](#assinatura-e-permissões-estáveis)).
-3. Selecione o esquema **AudioReplay** e use ⌘R para rodar ou ⌘U para os testes.
+3. Selecione o esquema **Rehear** e use ⌘R para rodar ou ⌘U para os testes.
 
 ### Pela linha de comando
 
@@ -76,11 +76,11 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 ```
 
 ```bash
-xcodebuild -project AudioReplay.xcodeproj -scheme AudioReplay -configuration Release -derivedDataPath build/DerivedData build
+xcodebuild -project Rehear.xcodeproj -scheme Rehear -configuration Release -derivedDataPath build/DerivedData build
 ```
 
 ```bash
-xcodebuild -project AudioReplay.xcodeproj -scheme AudioReplay -derivedDataPath build/DerivedData test
+xcodebuild -project Rehear.xcodeproj -scheme Rehear -derivedDataPath build/DerivedData test
 ```
 
 O app fica em `build/DerivedData/Build/Products/Release/Rehear.app`.
@@ -116,11 +116,11 @@ Se as permissões ficarem num estado estranho durante o desenvolvimento, este co
 todas as permissões **deste app** (só do bundle id indicado):
 
 ```bash
-tccutil reset All com.audioreplay.AudioReplay
+tccutil reset All io.github.gaia-j.Rehear
 ```
 
 Para distribuir para outras pessoas, use um certificado *Developer ID* e notarize o app.
-O bundle id padrão é `com.audioreplay.AudioReplay` e pode ser alterado no projeto.
+O bundle id padrão é `io.github.gaia-j.Rehear` e pode ser alterado no projeto.
 
 ## Permissões
 
@@ -169,7 +169,7 @@ As gravações vão para `~/Music/rehear` (configurável), com nomes como
 - **Armazenamento**:
   - *Automático* (padrão): RAM para buffers de até 10 min, disco acima disso.
   - *RAM*.
-  - *Disco*: arquivos temporários em `~/Library/Caches/com.audioreplay.AudioReplay/Sessions/`.
+  - *Disco*: arquivos temporários em `~/Library/Caches/io.github.gaia-j.Rehear/Sessions/`.
   - Consumo aproximado: cerca de 2,1 MB por minuto (192 + 96 kbps).
 - **Microfone**: qual dispositivo usar ("Padrão do sistema" acompanha o padrão do macOS).
 - **Volume** de cada fonte (0–200%), aplicado na exportação. Dá para ajustar depois de gravar.
@@ -234,7 +234,7 @@ O app foi pensado para ficar aberto o dia todo:
 
 ## Testes
 
-`AudioReplayTests` compila o núcleo (`AudioReplayCore/`) direto no bundle de testes. Não
+`RehearTests` compila o núcleo (`RehearCore/`) direto no bundle de testes. Não
 precisa do app hospedeiro, então não aparece nenhum pedido de permissão. São 36 testes:
 
 - **RingBufferTests**:
@@ -275,15 +275,15 @@ precisa do app hospedeiro, então não aparece nenhum pedido de permissão. São
 ## Estrutura do projeto
 
 ```
-AudioReplay.xcodeproj        projeto (pastas sincronizadas do Xcode 16+) + esquema compartilhado
-AudioReplay/App/             app: MenuBarExtra, Ajustes, captura (tap/agregado, AVAudioEngine),
-                             controlador, atalhos globais, login automático, marca
-AudioReplay/Assets.xcassets  ícone do app, ícones da barra de menus e logo
-AudioReplayCore/             núcleo testável: ring buffer em C, pipeline, codec AAC, segmentos,
-                             correção de drift, leitor de linha do tempo, limitador, exportador
-AudioReplayTests/            testes unitários (XCTest)
-Config/                      Info.plist, entitlements, bridging header
-docs/brand/                  ícone e logo usados nos READMEs
+Rehear.xcodeproj         projeto (pastas sincronizadas do Xcode 16+) + esquema compartilhado
+Rehear/App/              app: MenuBarExtra, Ajustes, captura (tap/agregado, AVAudioEngine),
+                         controlador, atalhos globais, login automático, marca
+Rehear/Assets.xcassets   ícone do app, ícones da barra de menus e logo
+RehearCore/              núcleo testável: ring buffer em C, pipeline, codec AAC, segmentos,
+                         correção de drift, leitor de linha do tempo, limitador, exportador
+RehearTests/             testes unitários (XCTest)
+Config/                  Info.plist, entitlements, bridging header
+docs/brand/              ícone e logo usados nos READMEs
 ```
 
 ## Limitações conhecidas

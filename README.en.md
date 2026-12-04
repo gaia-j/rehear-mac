@@ -61,9 +61,9 @@ keeping, a click or a shortcut saves what just happened: the last 30 seconds, 1 
 
 ### In Xcode
 
-1. Open `AudioReplay.xcodeproj`.
+1. Open `Rehear.xcodeproj`.
 2. Under *Signing & Capabilities*, pick your **Team** (see [Code signing](#code-signing-and-stable-permissions)).
-3. Select the **AudioReplay** scheme and press ⌘R to run or ⌘U to test.
+3. Select the **Rehear** scheme and press ⌘R to run or ⌘U to test.
 
 ### From the command line
 
@@ -75,11 +75,11 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 ```
 
 ```bash
-xcodebuild -project AudioReplay.xcodeproj -scheme AudioReplay -configuration Release -derivedDataPath build/DerivedData build
+xcodebuild -project Rehear.xcodeproj -scheme Rehear -configuration Release -derivedDataPath build/DerivedData build
 ```
 
 ```bash
-xcodebuild -project AudioReplay.xcodeproj -scheme AudioReplay -derivedDataPath build/DerivedData test
+xcodebuild -project Rehear.xcodeproj -scheme Rehear -derivedDataPath build/DerivedData test
 ```
 
 The app is written to `build/DerivedData/Build/Products/Release/Rehear.app`.
@@ -115,11 +115,11 @@ If permissions get into an odd state during development, this resets every permi
 for **this app only** (the given bundle id):
 
 ```bash
-tccutil reset All com.audioreplay.AudioReplay
+tccutil reset All io.github.gaia-j.Rehear
 ```
 
 To distribute the app to other people, sign it with a *Developer ID* certificate and
-notarize it. The default bundle id is `com.audioreplay.AudioReplay`; you can change it in
+notarize it. The default bundle id is `io.github.gaia-j.Rehear`; you can change it in
 the project.
 
 ## Permissions
@@ -171,7 +171,7 @@ Recordings are saved to `~/Music/rehear` (configurable), with names such as
 - **Storage**:
   - *Automatic* (default): RAM for buffers up to 10 min, disk above that.
   - *RAM*.
-  - *Disk*: temporary files in `~/Library/Caches/com.audioreplay.AudioReplay/Sessions/`.
+  - *Disk*: temporary files in `~/Library/Caches/io.github.gaia-j.Rehear/Sessions/`.
   - Approximate usage: about 2.1 MB per minute (192 + 96 kbps).
 - **Microphone**: which input device to use ("System default" follows the macOS default).
 - **Volume** of each source (0–200%), applied at export time, so you can adjust it after recording.
@@ -236,7 +236,7 @@ The app is designed to stay open all day:
 
 ## Tests
 
-`AudioReplayTests` compiles the core (`AudioReplayCore/`) straight into the test bundle. It
+`RehearTests` compiles the core (`RehearCore/`) straight into the test bundle. It
 needs no host app, so no permission prompt appears. There are 36 tests:
 
 - **RingBufferTests**:
@@ -277,15 +277,15 @@ needs no host app, so no permission prompt appears. There are 36 tests:
 ## Project layout
 
 ```
-AudioReplay.xcodeproj        project (Xcode 16+ synchronized folders) + shared scheme
-AudioReplay/App/             app: MenuBarExtra, Settings, capture (tap/aggregate, AVAudioEngine),
-                             controller, global shortcuts, login item, brand
-AudioReplay/Assets.xcassets  app icon, menu bar icons and logo
-AudioReplayCore/             testable core: C ring buffer, pipeline, AAC codec, segments,
-                             drift correction, timeline reader, limiter, exporter
-AudioReplayTests/            unit tests (XCTest)
-Config/                      Info.plist, entitlements, bridging header
-docs/brand/                  icon and logo used in the READMEs
+Rehear.xcodeproj         project (Xcode 16+ synchronized folders) + shared scheme
+Rehear/App/              app: MenuBarExtra, Settings, capture (tap/aggregate, AVAudioEngine),
+                         controller, global shortcuts, login item, brand
+Rehear/Assets.xcassets   app icon, menu bar icons and logo
+RehearCore/              testable core: C ring buffer, pipeline, AAC codec, segments,
+                         drift correction, timeline reader, limiter, exporter
+RehearTests/             unit tests (XCTest)
+Config/                  Info.plist, entitlements, bridging header
+docs/brand/              icon and logo used in the READMEs
 ```
 
 ## Known limitations

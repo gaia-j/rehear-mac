@@ -61,7 +61,7 @@ final class SourcePipeline: @unchecked Sendable {
         self.storageMode = storageMode
         self.directory = directory
         self.writerQueue = writerQueue
-        self.queue = DispatchQueue(label: "AudioReplay.pipeline.\(kind.id)", qos: .utility)
+        self.queue = DispatchQueue(label: "Rehear.pipeline.\(kind.id)", qos: .utility)
         if let directory {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }

@@ -41,7 +41,7 @@ struct SourceKind: Sendable, Hashable, CustomStringConvertible {
 }
 
 enum Log {
-    static let subsystem = Bundle.main.bundleIdentifier ?? "AudioReplay"
+    static let subsystem = Bundle.main.bundleIdentifier ?? "Rehear"
     static let capture = Logger(subsystem: subsystem, category: "capture")
     static let pipeline = Logger(subsystem: subsystem, category: "pipeline")
     static let export = Logger(subsystem: subsystem, category: "export")
