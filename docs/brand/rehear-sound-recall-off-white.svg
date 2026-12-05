@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>sound-recall</title>
+  <path d="M38 25 C57 13 83 15 100 32 C119 51 119 80 100 99 C81 118 51 118 32 99 C16 83 14 58 25 40" transform="translate(0 0) scale(1)" fill="none" stroke="#F5F5F2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 29 L46 20 Q49 19 47.5 22 L37 45 Q36 48 34 45 L20 33 Q17 31 19 29 Z" transform="translate(0 0) scale(1)" fill="#F5F5F2" fill-rule="evenodd"/>
+  <path d="M37 68 H46 L52 58 L61 82 L70 47 L79 70 L85 63 H94" transform="translate(0 0) scale(1)" fill="none" stroke="#F5F5F2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
